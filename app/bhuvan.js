@@ -536,7 +536,7 @@ function start(adapter) {
     }
     return true;
   }
-  ipcMain.handle("bhuvan:action", async (e, op, data) => {
+  ipcMain.handle("Bhuvan:action", async (e, op, data) => {
     if (
       w.isDestroyed() ||
       e.sender !== w.webContents ||
