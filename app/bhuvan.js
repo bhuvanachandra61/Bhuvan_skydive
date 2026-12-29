@@ -3,7 +3,7 @@ const path = require("node:path"),
   fs = require("node:fs"),
   { spawn } = require("node:child_process");
 
-const { translateCommand, search, setName } = require("./Bhuvan-commands");
+const { translateCommand, search, setName } = require("./bhuvan-commands");
 const nameOf = require("./name");
 function chrome() {
   for (const key of ["ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"]) {
@@ -27,10 +27,10 @@ const script = (name) =>
     .replace("app.asar" + path.sep, "app.asar.unpacked" + path.sep);
 const windows = process.platform === "win32";
 // The offline Freefall test needs the developer's Python environment.
-const labPython = path.resolve(__dirname, "../../.Bhuvan-env/Scripts/python.exe");
+const labPython = path.resolve(__dirname, "../../.bhuvan-env/Scripts/python.exe");
 function start(adapter) {
   const { nativeTheme } = require("electron");
-  const themePath = path.join(app.getPath("userData"), "Bhuvan-theme.txt");
+  const themePath = path.join(app.getPath("userData"), "bhuvan-theme.txt");
   const themes = ["system", "dark", "light"];
   try {
     const t = fs.readFileSync(themePath, "utf8");
@@ -38,13 +38,13 @@ function start(adapter) {
   } catch {}
   // A soft chime tells the person their assistant heard them, like a smart
   // speaker.
-  const soundPath = path.join(app.getPath("userData"), "Bhuvan-sound.txt");
+  const soundPath = path.join(app.getPath("userData"), "bhuvan-sound.txt");
   let sound = true;
   try {
     sound = fs.readFileSync(soundPath, "utf8") !== "off";
   } catch {}
   // The assistant's name doubles as the wake word. People can rename it.
-  const namePath = path.join(app.getPath("userData"), "Bhuvan-name.txt");
+  const namePath = path.join(app.getPath("userData"), "bhuvan-name.txt");
   let name = nameOf.DEFAULT_NAME;
   try {
     const saved = nameOf.clean(fs.readFileSync(namePath, "utf8"));
@@ -86,7 +86,7 @@ function start(adapter) {
     // The wake word followed by the voice session is one moment, one sound.
     if (kind === "on" && now - chimed < 1500) return;
     chimed = now;
-    pulse.webContents.send("Bhuvan:chime", kind);
+    pulse.webContents.send("bhuvan:chime", kind);
   }
   function disableWake() {
     clearTimeout(idle);
@@ -240,9 +240,9 @@ function start(adapter) {
     backgroundColor: "#0a100c",
     autoHideMenuBar: true,
     title: name,
-    icon: path.join(__dirname, "../assets/Bhuvan.png"),
+    icon: path.join(__dirname, "../assets/bhuvan.png"),
     webPreferences: {
-      preload: path.join(__dirname, "Bhuvan-preload.js"),
+      preload: path.join(__dirname, "bhuvan-preload.js"),
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
@@ -351,7 +351,7 @@ function start(adapter) {
       const a = require("electron").screen.getPrimaryDisplay().workArea;
       const [width, height] = pulse.getSize();
       pulse.setPosition(a.x + a.width - width - 8, a.y + a.height - height - 8);
-      pulse.webContents.send("Bhuvan:pulse", { kind, text });
+      pulse.webContents.send("bhuvan:pulse", { kind, text });
       pulse.showInactive();
       clearTimeout(fade);
       // A question or a pause stays until the next event; news fades.
@@ -359,7 +359,7 @@ function start(adapter) {
       fade = setTimeout(
         () => {
           if (pulse.isDestroyed()) return;
-          pulse.webContents.send("Bhuvan:pulse", null);
+          pulse.webContents.send("bhuvan:pulse", null);
           fade = setTimeout(() => pulse.isDestroyed() || pulse.hide(), 260);
         },
         keep ? 9000 : kind === "voice" || kind === "wake" ? 4200 : 3200,
@@ -419,7 +419,7 @@ function start(adapter) {
       }
       if (text)
         w.webContents.send(
-          "Bhuvan:transcript",
+          "bhuvan:transcript",
           prefix + text.slice(0, prefix ? 300 : 1500),
         );
       notify(
@@ -498,7 +498,7 @@ function start(adapter) {
     if (dest === "query") {
       show();
       w.webContents.send(
-        "Bhuvan:transcript",
+        "bhuvan:transcript",
         /google/i.test(text) ? "Google par " : "YouTube par ",
       );
       notify(
@@ -536,7 +536,7 @@ function start(adapter) {
     }
     return true;
   }
-  ipcMain.handle("Bhuvan:action", async (e, op, data) => {
+  ipcMain.handle("bhuvan:action", async (e, op, data) => {
     if (
       w.isDestroyed() ||
       e.sender !== w.webContents ||
@@ -714,7 +714,7 @@ function start(adapter) {
     if (!adapter.hidden) show();
     notify("ready", "Windows controller ready");
   });
-  w.loadFile(path.join(__dirname, "Bhuvan.html"));
+  w.loadFile(path.join(__dirname, "bhuvan.html"));
   const occupied = () =>
     !!(openingPage || lab || dictation || pending || speaker);
   return {
