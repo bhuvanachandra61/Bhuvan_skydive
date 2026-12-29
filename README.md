@@ -17,9 +17,9 @@
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **Windows 10/11** (64-bit) | [Bhuvan-Windows-Setup.exe](https://github.com/Bhuvan916/Bhuvan_skydive/releases/latest/download/Bhuvan-Windows-Setup.exe) | Installer. Adds Bhuvan to the Start menu. |
-| **Windows** (portable) | [Bhuvan-Windows-Portable.zip](https://github.com/Bhuvan916/Bhuvan_skydive/releases/latest/download/Bhuvan-Windows-Portable.zip) | Unzip anywhere and run `Bhuvan.exe`. No install. |
-| **macOS** (Apple silicon) | [Bhuvan-Mac-AppleSilicon.dmg](https://github.com/Bhuvan916/Bhuvan_skydive/releases/latest/download/Bhuvan-Mac-AppleSilicon.dmg) | Open the disk image and drag Bhuvan to Applications. |
+| **Windows 10/11** (64-bit) | [Bhuvan-Windows-Setup.exe](https://github.com/bhuvanachandra61/Bhuvan_skydive/releases/latest/download/Bhuvan-Windows-Setup.exe) | Installer. Adds Bhuvan to the Start menu. |
+| **Windows** (portable) | [Bhuvan-Windows-Portable.zip](https://github.com/bhuvanachandra61/Bhuvan_skydive/releases/latest/download/Bhuvan-Windows-Portable.zip) | Unzip anywhere and run `Bhuvan.exe`. No install. |
+| **macOS** (Apple silicon) | [Bhuvan-Mac-AppleSilicon.dmg](https://github.com/bhuvanachandra61/Bhuvan_skydive/releases/latest/download/Bhuvan-Mac-AppleSilicon.dmg) | Open the disk image and drag Bhuvan to Applications. |
 
 All versions are on the [Releases page](https://github.com/Bhuvan916/Bhuvan_skydive/releases). The update icon at the top turns yellow when a new version is available.
 
@@ -74,7 +74,7 @@ For email attachments, sign in to Gmail in your browser first and give the full 
 You need [Node.js 22.13+](https://nodejs.org) and Git.
 
 ```bash
-git clone https://github.com/Bhuvan916/Bhuvan_skydive.git
+git clone https://github.com/bhuvanachandra61/Bhuvan_skydive.git
 cd Bhuvan_skydive
 npm ci
 npm start            # run Bhuvan in development
