@@ -139,7 +139,7 @@ const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
   translate(locale, text, values).replaceAll("Opensky", "Bhuvan");
-const Bhuvan = require("./Bhuvan");
+const bhuvan = require("./bhuvan");
 let hub;
 let visibility;
 const provider = () =>
