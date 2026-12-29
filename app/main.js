@@ -36,7 +36,7 @@ const assistantName = () => {
   try {
     const saved = assistantNames.clean(
       fs.readFileSync(
-        path.join(app.getPath("userData"), "Bhuvan-name.txt"),
+        path.join(app.getPath("userData"), "bhuvan-name.txt"),
         "utf8",
       ),
     );
@@ -1269,7 +1269,7 @@ function mark(s) {
 async function openProgram(name) {
   if (process.platform === "win32" && name === "chrome") {
     await new Promise((ok, fail) => {
-      const child = require("node:child_process").spawn(Bhuvan.chrome(), [], {
+      const child = require("node:child_process").spawn(bhuvan.chrome(), [], {
         detached: true,
         stdio: "ignore",
       });
@@ -2438,7 +2438,7 @@ async function run(input) {
   acted = false;
   changedStreak = 0;
   const command = numberCommand(
-    Bhuvan.translateCommand(input),
+    bhuvan.translateCommand(input),
     numbers.active,
     config.language,
   );
@@ -2764,7 +2764,7 @@ else
       barReady = true;
       if (startedAtLogin && waylandOnly) return;
       if (!waylandOnly) {
-        hub = Bhuvan.start({
+        hub = bhuvan.start({
           hidden: startedAtLogin,
           taskSetting: async (op, value, win) => {
             if (op === "routine" && typeof value === "boolean")
